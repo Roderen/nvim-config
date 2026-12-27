@@ -4,7 +4,7 @@ return {
     require('auto-session').setup({
       auto_save_enabled = true,
       auto_restore_enabled = true,
-      post_restore_cmds = { "NvimTreeOpen" },
+      post_restore_cmds = { "Neotree show reveal" },
     })
   end,
 }
