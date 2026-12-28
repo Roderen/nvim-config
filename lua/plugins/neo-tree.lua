@@ -30,6 +30,11 @@ return {
         },
       },
 
+      source_selector = {
+        winbar = true,
+        statusline = false
+      },
+
       window = {
         position = "right",
         width = 50,
