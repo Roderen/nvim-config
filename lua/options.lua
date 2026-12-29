@@ -11,11 +11,20 @@ vim.opt.cursorline = true
 vim.opt.scrolloff = 10
 vim.opt.autowriteall = true
 vim.opt.clipboard = "unnamedplus"
-vim.api.nvim_create_autocmd({ "InsertLeave", "TextChanged" }, {
-	pattern = "*",
-	callback = function()
-		if vim.bo.modified and vim.bo.buftype == "" and vim.fn.expand("%") ~= "" then
-			vim.cmd("silent! w")
-		end
-	end,
+vim.api.nvim_create_autocmd({ "FocusLost", "BufLeave" }, {
+    callback = function(args)
+        local buf = args.buf
+        local bo = vim.bo[buf]
+
+        if bo.modified
+            and bo.modifiable
+            and not bo.readonly
+            and bo.buftype == ""
+            and vim.api.nvim_buf_get_name(buf) ~= ""
+        then
+            vim.api.nvim_buf_call(buf, function()
+                vim.cmd("silent update")
+            end)
+        end
+    end,
 })
